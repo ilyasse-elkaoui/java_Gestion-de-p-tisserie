@@ -1,0 +1,10 @@
+target/
+out/
+sources.txt
+donnees/
+donnees-test/
+*.class
+.idea/
+*.iml
+.vscode/
+lib/*.jar

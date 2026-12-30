@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  pom.xml = la "fiche" du projet pour Maven.
+  Maven télécharge tout seul les bibliothèques (JavaFX, pilote MySQL) et sait compiler / lancer le projet.
+
+  Commandes utiles (dans le dossier du projet) :
+    mvn compile exec:java      -> lance le menu console (patisserie.app.Main)
+    mvn javafx:run             -> lance la fenêtre JavaFX
+    mvn test-compile exec:java -Dexec.classpathScope=test -Dexec.mainClass=patisserie.TestsPatisserie
+                               -> lance les tests
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ma.emsi</groupId>
+    <artifactId>GestionPatisserie</artifactId>
+    <version>1.0</version>
+    <name>Gestion de Pâtisserie</name>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <javafx.version>21.0.5</javafx.version>
+    </properties>
+
+    <dependencies>
+        <!-- JavaFX : l'interface graphique -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+        <!-- Pilote JDBC MySQL : permet à Java de parler à MySQL -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.4.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <!-- mvn exec:java : lance le menu console -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>patisserie.app.Main</mainClass>
+                </configuration>
+            </plugin>
+            <!-- mvn javafx:run : lance la fenêtre JavaFX -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>patisserie.ui.fx.PatisserieFX</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
